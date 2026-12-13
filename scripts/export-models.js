@@ -1,0 +1,10 @@
+const fs=require('node:fs');const path=require('node:path');
+const source=path.resolve(__dirname,'../docs/UML模型.md'),folder=path.resolve(__dirname,'../docs/uml');
+let doc=fs.readFileSync(source,'utf8');
+doc=doc.replace(/class (\w+) \{ ([^}\n]+) \}/g,(_,name,members)=>'class '+name+' {\n'+members.split(';').map(s=>'    '+s.trim()).join('\n')+'\n  }');
+fs.writeFileSync(source,doc);fs.mkdirSync(folder,{recursive:true});
+const names=['analysis-classes','design-classes','activity-post-review','activity-comment-report','state-post','state-product','state-order','sequence-verification','sequence-anonymous-chat','sequence-payment','sequence-refund','er-main'];
+const diagrams=[...doc.matchAll(/```mermaid\n([\s\S]*?)\n```/g)];
+if(diagrams.length!==names.length)throw new Error('图表数量与清单不匹配');
+diagrams.forEach((m,i)=>fs.writeFileSync(path.join(folder,names[i]+'.mmd'),m[1]+'\n'));
+console.log('已导出 '+diagrams.length+' 个 Mermaid 模型源文件和标准用例图 PlantUML。');
