@@ -1,3 +1,24 @@
+<div align="center">
+
+# 校园墙 · Campus Wall
+
+**校园匿名社区管理系统**
+
+![Node.js](https://img.shields.io/badge/Node.js-后端-339933?style=flat&logo=node.js&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-原生前端-F7DF1E?style=flat&logo=javascript&logoColor=black)
+<br>
+![匿名社区](https://img.shields.io/badge/固定匿名身份-可溯源审计-purple?style=flat)
+![内容审核](https://img.shields.io/badge/内容审核-举报处罚-orange?style=flat)
+![二手交易](https://img.shields.io/badge/二手交易-模拟支付托管-green?style=flat)
+![在线演示](https://img.shields.io/badge/在线演示-47.114.60.34:3100-blue?style=flat)
+
+</div>
+
+面向对象分析与设计课程五人小组作品。固定匿名社区、内容审核、私信、
+二手交易与模拟支付，支持电脑和手机。演示账号 student1 / Campus123!
+
+---
 # 校园墙管理系统本地课程版
 
 这是面向对象分析与设计课程的五人小组作品，使用 Node.js、原生网页前端与 MySQL。包含固定匿名社区、内容审核、私信、二手交易和模拟支付，界面按米白与墨绿的参考方向实现，支持电脑和手机。
