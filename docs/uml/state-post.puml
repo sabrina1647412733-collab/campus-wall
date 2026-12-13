@@ -1,0 +1,41 @@
+@startuml
+
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 帖子状态图
+state "草稿" as draft
+state "待审核" as pending
+state "已发布" as published
+state "退回修改" as returned
+state "已拒绝" as rejected
+state "已隐藏" as hidden
+state "已删除" as deleted
+[*] --> draft
+ draft --> pending: 提交审核
+ pending --> draft: 作者撤回
+ pending --> published: 当前版本通过
+ pending --> returned: 退回修改
+ pending --> rejected: 拒绝发布
+ returned --> pending: 修改并提交
+ rejected --> pending: 修改并提交
+ published --> pending: 编辑后下线并重新审核
+ published --> hidden: 授权隐藏
+ hidden --> published: 对应处罚申诉通过且无其他有效隐藏
+ draft --> deleted: 作者删除
+ pending --> deleted: 作者删除
+ returned --> deleted: 作者删除
+ rejected --> deleted: 作者删除
+ published --> deleted: 作者删除或违规删除
+ deleted --> published: 违规删除被复核撤销且原状态为已发布
+
+@enduml

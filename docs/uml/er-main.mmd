@@ -1,0 +1,25 @@
+erDiagram
+ users ||--o| anonymous_identities : owns
+ users ||--o{ posts : authors
+ posts ||--o{ post_revisions : versions
+ posts ||--o{ comments : contains
+ users ||--o{ comments : writes
+ users ||--o{ reactions : interacts
+ posts ||--o{ reactions : receives
+ users ||--o{ products : sells
+ products ||--o{ product_revisions : versions
+ products ||--o{ orders : history
+ users ||--o{ orders : buyer_or_seller
+ users ||--|| wallets : owns
+ orders ||--o| payments : payment
+ orders ||--o| refunds : refund
+ orders ||--o{ ledger_entries : movements
+ users ||--o{ ledger_entries : account_movements
+ orders ||--o| disputes : dispute
+ users ||--o{ conversation_members : participates
+ conversations ||--|{ conversation_members : members
+ conversations ||--o{ messages : contains
+ users ||--o{ restrictions : restricted
+ moderation_actions ||--o| appeals : appealed
+ restrictions |o--o| moderation_actions : imposed_by
+ users ||--o{ notifications : receives

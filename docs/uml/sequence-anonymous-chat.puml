@@ -1,0 +1,34 @@
+@startuml
+
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 匿名私信时序图
+actor "联系者" as A
+ participant "网页" as UI
+ participant "MessagingService" as M
+ participant "MySQL" as DB
+ A->>UI: 在匿名帖点击联系作者
+ UI->>M: postId
+ M->>DB: 验证公开帖子并在后台解析作者
+ M->>DB: 检查真实账户之间的拉黑
+ M->>DB: 建立或复用匿名模式会话及成员标识
+ M-->>UI: 会话编号与匿名模式
+ A->>UI: 发送文本消息
+ UI->>M: conversationId和正文
+ M->>DB: 校验参与者、限制与拉黑
+ M->>DB: 保存消息并更新会话
+ UI->>M: 获取会话消息
+ M-->>UI: 固定匿名名称与会话成员标识
+ note over M,UI: 不返回普通账号编号、认证姓名或学号
+
+@enduml

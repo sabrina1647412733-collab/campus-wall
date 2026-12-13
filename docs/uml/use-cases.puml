@@ -1,0 +1,76 @@
+@startuml
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 校园墙核心用例图
+
+left to right direction
+skinparam defaultFontName Microsoft YaHei
+actor 游客 as Guest
+actor 已认证学生 as Student
+actor 版主 as Moderator
+actor 管理员 as Admin
+rectangle 校园墙管理系统 {
+ usecase "浏览与搜索帖子或商品" as Browse
+ usecase "注册与模拟校园认证" as Verify
+ usecase "发布或编辑帖子" as Post
+ usecase "评论与回复" as Comment
+ usecase "点赞与收藏" as Like
+ usecase "普通或匿名私信" as Chat
+ usecase "举报内容或消息" as Report
+ usecase "提交对应处罚申诉" as Appeal
+ usecase "发布或编辑商品" as Product
+ usecase "选择交付方式并下单" as Order
+ usecase "模拟付款与托管" as Pay
+ usecase "当面交付或物流发货" as Delivery
+ usecase "确认收货与结算" as Confirm
+ usecase "退款协商与提交争议" as Refund
+ usecase "查看钱包与通知" as Wallet
+ usecase "审核帖子评论及商品" as Review
+ usecase "举报判断与违规处置" as Moderate
+ usecase "申诉复核" as Recheck
+ usecase "交易争议裁决" as Decide
+ usecase "受控匿名溯源" as Trace
+ usecase "管理用户分类和敏感词" as Manage
+ usecase "查看统计和审计" as Audit
+}
+Guest --> Browse
+Guest --> Verify
+Student --> Browse
+Student --> Post
+Student --> Comment
+Student --> Like
+Student --> Chat
+Student --> Report
+Student --> Appeal
+Student --> Product
+Student --> Order
+Student --> Pay
+Student --> Delivery
+Student --> Confirm
+Student --> Refund
+Student --> Wallet
+Moderator --> Review
+Moderator --> Moderate
+Admin --> Review
+Admin --> Moderate
+Admin --> Recheck
+Admin --> Decide
+Admin --> Trace
+Admin --> Manage
+Admin --> Audit
+note bottom of Student
+登录和认证是受保护业务的前置条件。
+下单允许稍后付款，不将付款画为必需包含关系。
+管理员和版主的学生业务另行校验校园认证。
+end note
+@enduml

@@ -1,0 +1,75 @@
+classDiagram
+ class AuthService {
+    register()
+    login()
+    verify()
+    profile()
+    password()
+  }
+ class ContentService {
+    writePost()
+    comment()
+    writeProduct()
+    listPosts()
+  }
+ class ModerationService {
+    review()
+    report()
+    handleReport()
+    decideAppeal()
+  }
+ class MessagingService {
+    start()
+    messages()
+    send()
+    block()
+  }
+ class TradeService {
+    create()
+    pay()
+    action()
+    resolve()
+    topup()
+  }
+ class AdminService {
+    stats()
+    role()
+    trace()
+    audit()
+  }
+ class Repository {
+    authorize()
+    identity()
+    ledger()
+    notify()
+    audit()
+  }
+ class Database {
+    query()
+    one()
+    transaction()
+  }
+ class Order {
+    requireState()
+    requireBuyer()
+    requireSeller()
+  }
+ class Money {
+    cents
+  }
+ AuthService --> Repository
+ ContentService --> Repository
+ ModerationService --> Repository
+ MessagingService --> Repository
+ TradeService --> Repository
+ AdminService --> Repository
+ Repository --> Database
+ AuthService --> Database
+ ContentService --> Database
+ ModerationService --> Database
+ MessagingService --> Database
+ TradeService --> Database
+ AdminService --> Database
+ TradeService --> Order
+ TradeService --> Money
+ ContentService --> Money

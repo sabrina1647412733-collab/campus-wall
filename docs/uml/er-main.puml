@@ -1,0 +1,62 @@
+@startuml
+
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 主要数据关联图
+entity users
+entity anonymous_identities
+entity posts
+entity post_revisions
+entity comments
+entity reactions
+entity products
+entity product_revisions
+entity orders
+entity wallets
+entity payments
+entity refunds
+entity ledger_entries
+entity disputes
+entity conversation_members
+entity conversations
+entity messages
+entity restrictions
+entity moderation_actions
+entity appeals
+entity notifications
+users ||--o| anonymous_identities : owns
+ users ||--o{ posts : authors
+ posts ||--o{ post_revisions : versions
+ posts ||--o{ comments : contains
+ users ||--o{ comments : writes
+ users ||--o{ reactions : interacts
+ posts ||--o{ reactions : receives
+ users ||--o{ products : sells
+ products ||--o{ product_revisions : versions
+ products ||--o{ orders : history
+ users ||--o{ orders : buyer_or_seller
+ users ||--|| wallets : owns
+ orders ||--o| payments : payment
+ orders ||--o| refunds : refund
+ orders ||--o{ ledger_entries : movements
+ users ||--o{ ledger_entries : account_movements
+ orders ||--o| disputes : dispute
+ users ||--o{ conversation_members : participates
+ conversations ||--|{ conversation_members : members
+ conversations ||--o{ messages : contains
+ users ||--o{ restrictions : restricted
+ moderation_actions ||--o| appeals : appealed
+ restrictions |o--o| moderation_actions : imposed_by
+ users ||--o{ notifications : receives
+
+@enduml

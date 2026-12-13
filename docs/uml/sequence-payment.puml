@@ -1,0 +1,41 @@
+@startuml
+
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 模拟付款与结算时序图
+actor "买家" as B
+ participant "网页" as UI
+ participant "TradeService" as T
+ participant "Repository" as R
+ participant "MySQL" as DB
+ B->>UI: 选择交付方式并下单
+ UI->>T: 商品编号和交付资料
+ T->>DB: 事务锁定在售商品
+ T->>DB: 创建订单快照并预订商品
+ T-->>UI: 待付款订单及截止时间
+ B->>UI: 模拟付款
+ UI->>T: 订单编号
+ T->>DB: 锁定订单，检查唯一付款记录
+ T->>R: 余额扣款与流水
+ R->>DB: 锁钱包、校验余额并记账
+ T->>DB: 建立付款记录，增加订单托管款
+ T-->>UI: 模拟付款成功
+ note over T,DB: 同一事务，失败全部回滚，重复请求不重复扣款
+ B->>UI: 收到物品后确认收货
+ UI->>T: 确认订单
+ T->>DB: 锁定已交付订单
+ T->>R: 给卖家结算并写唯一流水
+ T->>DB: 清空托管款、标记订单完成与商品售出
+ T-->>UI: 交易完成
+
+@enduml

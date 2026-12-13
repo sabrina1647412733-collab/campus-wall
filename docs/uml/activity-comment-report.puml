@@ -1,0 +1,44 @@
+@startuml
+
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 评论举报与申诉活动图
+start
+:检查帖子公开、认证与禁言状态;
+:提交评论;
+if (明确禁止内容?) then (是)
+:拒绝并提示修改;
+stop
+else (否)
+if (疑似敏感?) then (是)
+:保存待审核评论;
+:人工审核后公开或拒绝;
+else (否)
+:直接公开评论;
+endif
+endif
+if (收到举报?) then (是)
+:保存证据快照;
+:审核人员判断并处置;
+:通知相关用户并记录具体处罚;
+if (作者提交一次申诉?) then (是)
+:管理员复核对应处罚;
+if (申诉通过?) then (是)
+:仅撤销该处罚并恢复应恢复的状态;
+else (否)
+:保留处罚并解释原因;
+endif
+endif
+endif
+stop
+@enduml

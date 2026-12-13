@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam dpi 170
+skinparam shadowing false
+left to right direction
+actor 游客 as G
+actor 已认证学生 as S
+actor 版主 as M
+actor 管理员 as A
+rectangle 校园墙管理系统 {
+ usecase "浏览与搜索校园内容和商品" as U1
+ usecase "注册与模拟校园认证" as U2
+ usecase "发布帖子与评论互动" as U3
+ usecase "举报与处罚申诉" as U4
+ usecase "普通与匿名私信" as U5
+ usecase "发布与管理二手商品" as U6
+ usecase "下单交付与模拟付款退款" as U7
+ usecase "内容审核与违规处置" as U8
+ usecase "平台管理 溯源与复核" as U9
+}
+G -- U1
+G -- U2
+S -- U1
+S -- U3
+S -- U4
+S -- U5
+S -- U6
+S -- U7
+M -- U8
+A -- U8
+A -- U9
+@enduml

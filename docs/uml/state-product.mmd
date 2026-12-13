@@ -1,0 +1,17 @@
+stateDiagram-v2
+ [*] --> draft
+ draft --> pending: 提交商品
+ pending --> available: 审核通过
+ pending --> returned: 退回
+ pending --> rejected: 拒绝
+ returned --> pending: 修改
+ rejected --> pending: 修改
+ available --> pending: 修改商品
+ available --> reserved: 成功下单
+ reserved --> available: 未付款关闭或托管退款
+ reserved --> sold: 买家确认且结算
+ available --> off: 卖家下架
+ available --> hidden: 违规处置
+ off --> pending: 编辑并重新提交
+ hidden --> available: 对应处置被撤销
+ sold --> off: 已结算售后退款

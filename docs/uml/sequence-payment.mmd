@@ -1,0 +1,25 @@
+sequenceDiagram
+ actor B as 买家
+ participant UI as 网页
+ participant T as TradeService
+ participant R as Repository
+ participant DB as MySQL
+ B->>UI: 选择交付方式并下单
+ UI->>T: 商品编号和交付资料
+ T->>DB: 事务锁定在售商品
+ T->>DB: 创建订单快照并预订商品
+ T-->>UI: 待付款订单及截止时间
+ B->>UI: 模拟付款
+ UI->>T: 订单编号
+ T->>DB: 锁定订单，检查唯一付款记录
+ T->>R: 余额扣款与流水
+ R->>DB: 锁钱包、校验余额并记账
+ T->>DB: 建立付款记录，增加订单托管款
+ T-->>UI: 模拟付款成功
+ Note over T,DB: 同一事务，失败全部回滚，重复请求不重复扣款
+ B->>UI: 收到物品后确认收货
+ UI->>T: 确认订单
+ T->>DB: 锁定已交付订单
+ T->>R: 给卖家结算并写唯一流水
+ T->>DB: 清空托管款、标记订单完成与商品售出
+ T-->>UI: 交易完成

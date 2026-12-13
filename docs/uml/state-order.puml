@@ -1,0 +1,44 @@
+@startuml
+
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 订单状态图
+state "待付款" as unpaid
+state "已关闭" as cancelled
+state "已付款待交付" as paid
+state "已交付待确认" as delivered
+state "交易完成" as completed
+state "已退款" as refunded
+state "退款处理中" as refund_requested
+state "争议处理中" as disputed
+[*] --> unpaid
+ unpaid --> cancelled: 取消或15分钟超时
+ unpaid --> paid: 模拟余额付款并托管
+ paid --> delivered: 卖家当面交付或填写物流
+ delivered --> completed: 买家确认并结算
+ paid --> refunded: 卖家取消并退款
+ paid --> refund_requested: 买家申请退款
+ delivered --> refund_requested: 买家申请售后
+ refund_requested --> refunded: 卖家同意并确认必要退货
+ refund_requested --> paid: 拒绝且之前未交付
+ refund_requested --> delivered: 拒绝且之前已交付
+ paid --> disputed: 提交争议
+ delivered --> disputed: 提交争议
+ refund_requested --> disputed: 提交争议
+ completed --> disputed: 已结算售后
+ disputed --> refunded: 裁决退款且资金校验通过
+ disputed --> completed: 裁决结算或维持原已结算结果
+ disputed --> paid: 关闭并恢复原待交付状态
+ disputed --> delivered: 关闭并恢复原待确认状态
+
+@enduml

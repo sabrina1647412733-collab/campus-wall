@@ -1,0 +1,20 @@
+stateDiagram-v2
+ [*] --> unpaid
+ unpaid --> cancelled: 取消或15分钟超时
+ unpaid --> paid: 模拟余额付款并托管
+ paid --> delivered: 卖家当面交付或填写物流
+ delivered --> completed: 买家确认并结算
+ paid --> refunded: 卖家取消并退款
+ paid --> refund_requested: 买家申请退款
+ delivered --> refund_requested: 买家申请售后
+ refund_requested --> refunded: 卖家同意并确认必要退货
+ refund_requested --> paid: 拒绝且之前未交付
+ refund_requested --> delivered: 拒绝且之前已交付
+ paid --> disputed: 提交争议
+ delivered --> disputed: 提交争议
+ refund_requested --> disputed: 提交争议
+ completed --> disputed: 已结算售后
+ disputed --> refunded: 裁决退款且资金校验通过
+ disputed --> completed: 裁决结算或维持原已结算结果
+ disputed --> paid: 关闭并恢复原待交付状态
+ disputed --> delivered: 关闭并恢复原待确认状态

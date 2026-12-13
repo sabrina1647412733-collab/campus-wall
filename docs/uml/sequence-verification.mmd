@@ -1,0 +1,21 @@
+sequenceDiagram
+ actor S as 新注册学生
+ participant UI as 网页
+ participant A as AuthService
+ participant DB as MySQL
+ S->>UI: 填写学号并获取演示验证码
+ UI->>A: 请求发送验证码
+ A->>DB: 检查学号唯一和发送间隔
+ A->>DB: 保存验证码摘要、期限与尝试计数
+ A-->>UI: 返回演示验证码与模拟提示
+ S->>UI: 提交验证码与认证姓名
+ UI->>A: 验证
+ A->>DB: 锁定账号与有效验证码
+ alt 正确且未被占用
+ A->>DB: 认证账号并建立固定匿名身份
+ A->>DB: 删除验证码并提交事务
+ A-->>UI: 认证完成
+ else 错误
+ A->>DB: 提交错误尝试次数
+ A-->>UI: 错误或到期提示
+ end

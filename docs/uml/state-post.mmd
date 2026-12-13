@@ -1,0 +1,18 @@
+stateDiagram-v2
+ [*] --> draft
+ draft --> pending: 提交审核
+ pending --> draft: 作者撤回
+ pending --> published: 当前版本通过
+ pending --> returned: 退回修改
+ pending --> rejected: 拒绝发布
+ returned --> pending: 修改并提交
+ rejected --> pending: 修改并提交
+ published --> pending: 编辑后下线并重新审核
+ published --> hidden: 授权隐藏
+ hidden --> published: 对应处罚申诉通过且无其他有效隐藏
+ draft --> deleted: 作者删除
+ pending --> deleted: 作者删除
+ returned --> deleted: 作者删除
+ rejected --> deleted: 作者删除
+ published --> deleted: 作者删除或违规删除
+ deleted --> published: 违规删除被复核撤销且原状态为已发布

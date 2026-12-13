@@ -1,0 +1,116 @@
+classDiagram
+  class User {
+    id
+    nickname
+    studentId
+    role
+    verified
+  }
+  class AnonymousIdentity {
+    publicId
+    nickname
+  }
+  class Post {
+    title
+    content
+    identityMode
+    status
+    version
+  }
+  class Comment {
+    content
+    identityMode
+    status
+  }
+  class Product {
+    title
+    priceCents
+    deliveryModes
+    status
+    version
+  }
+  class Order {
+    amountCents
+    status
+    deliveryMode
+    escrowCents
+  }
+  class Wallet {
+    balanceCents
+  }
+  class LedgerEntry {
+    businessKey
+    amountCents
+    balanceAfterCents
+  }
+  class Payment {
+    amountCents
+  }
+  class Refund {
+    amountCents
+    reason
+  }
+  class Conversation {
+    identityMode
+    sourcePost
+  }
+  class ConversationMember {
+    memberId
+    readAt
+  }
+  class Message {
+    content
+    createdAt
+  }
+  class ReviewTask {
+    targetType
+    targetVersion
+    status
+  }
+  class Report {
+    reason
+    evidence
+    status
+  }
+  class ModerationAction {
+    action
+    reason
+    revokedAt
+  }
+  class Restriction {
+    kind
+    endsAt
+    revokedAt
+  }
+  class Appeal {
+    reason
+    status
+    result
+  }
+  class TradeDispute {
+    reason
+    response
+    status
+    result
+  }
+  User "1" -- "0..1" AnonymousIdentity : 固定匿名身份
+  User "1" -- "0..*" Post : 发布
+  Post "1" -- "0..*" Comment : 包含
+  User "1" -- "0..*" Product : 出售
+  Product "1" -- "0..*" Order : 历史订单
+  Order "0..*" --> "1" User : 买家
+  Order "0..*" --> "1" User : 卖家
+  User "1" -- "1" Wallet : 模拟余额
+  Wallet "1" -- "0..*" LedgerEntry : 收支记录
+  Order "1" -- "0..1" Payment
+  Order "1" -- "0..1" Refund
+  Order "1" -- "0..1" TradeDispute
+  Conversation "1" *-- "2" ConversationMember
+  User "1" -- "0..*" ConversationMember
+  Conversation "1" *-- "0..*" Message
+  ReviewTask ..> Post : 按版本审核
+  ReviewTask ..> Comment : 审核
+  ReviewTask ..> Product : 按版本审核
+  Report ..> ModerationAction : 处理结果
+  ModerationAction "1" -- "0..1" Restriction
+  ModerationAction "1" -- "0..1" Appeal

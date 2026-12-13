@@ -1,0 +1,42 @@
+@startuml
+
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 退款与争议时序图
+actor "买家" as B
+ actor "卖家" as S
+ actor "管理员" as A
+ participant "TradeService" as T
+ participant "MySQL" as DB
+ B->>T: 申请退款并说明原因
+ T->>DB: 保存前状态与退款申请
+ alt 双方同意
+ S->>T: 同意退款并确认必要退货
+ T->>DB: 锁订单、退回托管款、记唯一退款与流水
+ T->>DB: 释放符合条件的商品
+ else 双方有分歧
+ B->>T: 提交争议
+ S->>T: 提供另一方说明
+ T->>DB: 保留托管并冻结结算
+ A->>T: 填写退款、结算或关闭决定
+ alt 托管订单退款
+ T->>DB: 托管款退买家
+ else 已结算售后退款
+ T->>DB: 锁双方钱包、校验卖家余额并冲正
+ else 结算
+ T->>DB: 托管款结算给卖家
+ end
+ T->>DB: 保存裁决与审计并通知双方
+ end
+
+@enduml

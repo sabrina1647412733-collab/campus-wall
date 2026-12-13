@@ -1,0 +1,41 @@
+@startuml
+
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 帖子发布与审核活动图
+start
+:检查登录、认证与账号限制;
+:填写标题正文、图片、分类与身份;
+while (内容校验通过?) is (否)
+:提示修改并保留输入;
+:修改内容;
+endwhile (是)
+if (保存草稿?) then (是)
+:保存草稿和版本快照;
+stop
+else (否)
+:保存待审核版本与审核任务;
+endif
+:版主读取当前版本;
+if (任务与版本仍有效?) then (否)
+:拒绝过期操作;
+stop
+else (是)
+if (审核通过?) then (是)
+:公开帖子;
+else (否)
+:退回修改或拒绝并保存理由;
+endif
+:通知作者并记录审计;
+stop
+@enduml

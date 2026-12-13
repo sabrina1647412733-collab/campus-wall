@@ -1,0 +1,42 @@
+@startuml
+
+!pragma layout smetana
+!theme plain
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 170
+skinparam ArrowColor #55685a
+skinparam classBackgroundColor #f4f6f1
+skinparam classBorderColor #526956
+skinparam stateBackgroundColor #f4f6f1
+skinparam stateBorderColor #526956
+title 商品状态图
+state "草稿" as draft
+state "待审核" as pending
+state "在售" as available
+state "退回修改" as returned
+state "已拒绝" as rejected
+state "已预订" as reserved
+state "已售出" as sold
+state "已下架" as off
+state "已隐藏" as hidden
+[*] --> draft
+ draft --> pending: 提交商品
+ pending --> available: 审核通过
+ pending --> returned: 退回
+ pending --> rejected: 拒绝
+ returned --> pending: 修改
+ rejected --> pending: 修改
+ available --> pending: 修改商品
+ available --> reserved: 成功下单
+ reserved --> available: 未付款关闭或托管退款
+ reserved --> sold: 买家确认且结算
+ available --> off: 卖家下架
+ available --> hidden: 违规处置
+ off --> pending: 编辑并重新提交
+ hidden --> available: 对应处置被撤销
+ sold --> off: 已结算售后退款
+
+@enduml
